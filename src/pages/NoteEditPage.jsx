@@ -19,14 +19,17 @@ export default function NoteEditPage() {
   return (
     <>
       <h1>노트 수정</h1>
-      <RequestView request={request}>
-        {(note) => (note ? (
-          <NoteForm initialValues={note} submitLabel="수정 저장" cancelTo={`/notes/${id}`} onSubmit={handleSubmit} />
-        ) : (
+      <RequestView
+        request={request}
+        empty={(
           <EmptyState message="노트를 찾을 수 없습니다.">
             <Button to="/notes" variant="secondary">목록으로</Button>
           </EmptyState>
-        ))}
+        )}
+      >
+        {(note) => (
+          <NoteForm initialValues={note} submitLabel="수정 저장" cancelTo={`/notes/${id}`} onSubmit={handleSubmit} />
+        )}
       </RequestView>
     </>
   );

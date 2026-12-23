@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import Button from '../components/Button.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import NoteList from '../components/NoteList.jsx';
+import Notice from '../components/Notice.jsx';
 import RequestView from '../components/RequestView.jsx';
+import { useFlashMessage } from '../hooks/useFlashMessage.js';
 import { useNotes } from '../hooks/useNotes.js';
 import { STATUS_LABELS } from '../lib/noteFields.js';
 
@@ -16,7 +17,7 @@ const FILTERS = [
 export default function NotesPage() {
   const request = useNotes();
   const [filter, setFilter] = useState('all');
-  const message = useLocation().state?.message;
+  const message = useFlashMessage();
 
   return (
     <>
@@ -24,7 +25,7 @@ export default function NotesPage() {
         <h1>노트 목록</h1>
         <Button to="/notes/new">새 노트</Button>
       </div>
-      {message && <p className="notice" role="status">{message}</p>}
+      <Notice message={message} />
       <FilterBar label="이해 상태로 거르기" options={FILTERS} value={filter} onChange={setFilter} />
       <RequestView request={request}>
         {(notes) => {

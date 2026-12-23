@@ -9,15 +9,15 @@ export default function HomePage() {
   return (
     <>
       <h1>미션에서 배운 것을 내 말로 남기기</h1>
-      <RequestView request={request}>
+      <RequestView
+        request={request}
+        empty={(
+          <EmptyState message="아직 노트가 없습니다.">
+            <Button to="/notes/new">첫 노트 쓰기</Button>
+          </EmptyState>
+        )}
+      >
         {(notes) => {
-          if (notes.length === 0) {
-            return (
-              <EmptyState message="아직 노트가 없습니다.">
-                <Button to="/notes/new">첫 노트 쓰기</Button>
-              </EmptyState>
-            );
-          }
           const learning = notes.filter((note) => note.status === 'learning');
           return (
             <>
