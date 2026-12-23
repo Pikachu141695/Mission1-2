@@ -1,7 +1,9 @@
+// 데이터베이스에 저장하는 값과 화면에 보여 줄 문구.
 export const STATUS_LABELS = { learning: '학습 중', done: '이해 완료' };
 
 export const EMPTY_NOTE = { mission: '', title: '', content: '', status: 'learning' };
 
+// 필수 입력칸과 최대 글자 수.
 const REQUIRED = [
   { name: 'mission', label: '미션 번호를', max: 20 },
   { name: 'title', label: '제목을', max: 80 },

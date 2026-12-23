@@ -11,6 +11,7 @@ import { useNote } from '../hooks/useNotes.js';
 import { formatDate } from '../lib/noteFields.js';
 import { deleteNote } from '../lib/notesApi.js';
 
+// 상세: 주소의 id로 노트 하나를 조회한다. 삭제는 한 번 더 확인하고 실행한다.
 export default function NoteDetailPage() {
   const { id } = useParams();
   const request = useNote(id);
@@ -20,6 +21,7 @@ export default function NoteDetailPage() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
 
+  // 삭제에 성공하면 목록으로 이동하고, 실패하면 이 화면에 에러를 보여 준다.
   async function handleDelete() {
     setDeleting(true);
     setDeleteError(null);

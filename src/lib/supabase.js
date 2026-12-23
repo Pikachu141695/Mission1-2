@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
+// Vite는 이름이 VITE_로 시작하는 환경변수만 브라우저 코드에 넣어 준다.
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 

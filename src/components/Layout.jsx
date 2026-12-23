@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
+// 모든 페이지에 공통인 메뉴. Outlet 자리에 현재 주소의 페이지가 들어간다.
 export default function Layout() {
   return (
     <>

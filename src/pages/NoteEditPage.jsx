@@ -6,6 +6,7 @@ import RequestView from '../components/RequestView.jsx';
 import { useNote } from '../hooks/useNotes.js';
 import { updateNote } from '../lib/notesApi.js';
 
+// 수정: 기존 노트를 조회해 폼의 처음 값(initialValues)으로 넘긴다.
 export default function NoteEditPage() {
   const { id } = useParams();
   const request = useNote(id);

@@ -1,6 +1,7 @@
 import Button from '../components/Button.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 
+// 없는 주소로 들어왔을 때의 화면.
 export default function NotFoundPage() {
   return (
     <>

@@ -14,6 +14,7 @@ const FILTERS = [
   ...Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label })),
 ];
 
+// 목록: 필터를 누르면 filter state가 바뀌고, 그 값으로 목록을 다시 그린다.
 export default function NotesPage() {
   const request = useNotes();
   const [filter, setFilter] = useState('all');

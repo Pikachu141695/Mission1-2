@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 // 데이터 조회의 로딩/성공/실패 상태를 한곳에서 관리한다.
 // request는 useCallback으로 감싼 함수여야 한다. 바뀌면 다시 조회한다.
 export function useRequest(request) {
+  // status 하나로 관리해서 로딩과 에러가 동시에 켜지는 일이 없다.
   const [state, setState] = useState({ status: 'loading', data: null, error: null });
   const [attempt, setAttempt] = useState(0);
 
@@ -23,6 +24,7 @@ export function useRequest(request) {
     };
   }, [request, attempt]);
 
+  // attempt를 1 늘리면 위 useEffect가 다시 실행되어 재조회한다.
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   return { ...state, reload };
 }

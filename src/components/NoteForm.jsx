@@ -6,11 +6,13 @@ import Field from './Field.jsx';
 
 // 등록과 수정이 함께 쓰는 폼. 저장 방법은 onSubmit으로 페이지가 정한다.
 export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, cancelTo, onSubmit }) {
+  // 입력값은 이 폼 안에서만 쓰므로 여기에 state로 둔다.
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
+  // 입력할 때마다 state를 바꾸고, 바뀐 state가 다시 입력칸의 value가 된다(controlled input).
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
@@ -18,11 +20,12 @@ export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, canc
   }
 
   async function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault(); // 브라우저가 페이지를 새로 여는 기본 동작을 막는다.
     const nextErrors = validateNote(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    // 저장하는 동안 버튼과 입력칸을 잠가 두 번 저장되지 않게 한다.
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -33,11 +36,13 @@ export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, canc
         status: values.status,
       });
     } catch (error) {
+      // 실패하면 입력한 내용은 그대로 두고 다시 저장할 수 있게 한다.
       setSubmitError(error);
       setSubmitting(false);
     }
   }
 
+  // 모든 입력칸에 공통으로 필요한 props를 한 번에 만든다.
   const bind = (name) => ({ name, value: values[name], error: errors[name], onChange: handleChange, disabled: submitting });
 
   return (

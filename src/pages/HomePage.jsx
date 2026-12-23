@@ -4,6 +4,7 @@ import NoteList from '../components/NoteList.jsx';
 import RequestView from '../components/RequestView.jsx';
 import { useNotes } from '../hooks/useNotes.js';
 
+// 홈: 전체 노트를 조회해 이해한 개수와 다시 볼 노트를 보여 준다.
 export default function HomePage() {
   const request = useNotes();
   return (
