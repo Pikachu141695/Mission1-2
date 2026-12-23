@@ -23,7 +23,7 @@ npm run dev
 ## 배포 (Vercel)
 
 1. Vercel에서 이 저장소를 가져옵니다.
-2. Environment Variables에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`를 등록합니다.
+2. Environment Variables에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`를 등록합니다.
 3. 배포합니다. `vercel.json`이 상세 주소로 바로 접속해도 앱이 열리게 해 줍니다.
 
 ## 라우트

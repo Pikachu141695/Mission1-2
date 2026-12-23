@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_KEY;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 // 환경변수가 없으면 앱 전체가 멈추지 않도록, 요청할 때 오류를 던져 화면에 표시한다.
 const client = url && key ? createClient(url, key) : null;
