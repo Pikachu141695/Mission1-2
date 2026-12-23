@@ -2,7 +2,8 @@
 
 미션에서 배운 내용을 등록, 조회, 수정, 삭제하는 React SPA입니다.
 
-- 배포 URL: (배포 후 입력)
+- 배포 URL: <https://mission1-2-j663.vercel.app>
+- 저장소: <https://github.com/Pikachu141695/Mission1-2>
 
 ## 기술 스택
 
