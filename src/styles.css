@@ -26,6 +26,7 @@ h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
 .nav a { text-decoration: none; }
 .nav a.active:not(.brand) { color: var(--accent); font-weight: 700; }
 .brand { font-weight: 700; margin-right: auto; }
+.nav-user { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .main { padding-top: 2.5rem; padding-bottom: 4rem; }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }

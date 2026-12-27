@@ -21,6 +21,11 @@ export function validateNote(values) {
   return errors;
 }
 
+// 로그인한 사용자가 쓴 노트인지 확인한다. 주인이 없는 예전 노트는 누구의 것도 아니다.
+export function isOwner(note, user) {
+  return Boolean(user) && note.user_id === user.id;
+}
+
 export function formatDate(iso) {
   return new Date(iso).toLocaleDateString('ko-KR');
 }

@@ -1,8 +1,13 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { EMPTY_NOTE, STATUS_LABELS, validateNote } from '../lib/noteFields.js';
 import Button from './Button.jsx';
 import ErrorState from './ErrorState.jsx';
 import Field from './Field.jsx';
+
+// 매번 새로 만들면 Field의 memo가 소용없으므로, 바뀌지 않는 선택지는 컴포넌트 밖에 한 번만 만든다.
+const STATUS_OPTIONS = Object.entries(STATUS_LABELS).map(([value, label]) => (
+  <option key={value} value={value}>{label}</option>
+));
 
 // 등록과 수정이 함께 쓰는 폼. 저장 방법은 onSubmit으로 페이지가 정한다.
 export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, cancelTo, onSubmit }) {
@@ -13,11 +18,12 @@ export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, canc
   const [submitError, setSubmitError] = useState(null);
 
   // 입력할 때마다 state를 바꾸고, 바뀐 state가 다시 입력칸의 value가 된다(controlled input).
-  function handleChange(event) {
+  // useCallback: 항상 같은 함수를 넘겨야 Field의 memo가 props가 그대로라고 판단한다.
+  const handleChange = useCallback((event) => {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
-  }
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault(); // 브라우저가 페이지를 새로 여는 기본 동작을 막는다.
@@ -52,9 +58,7 @@ export default function NoteForm({ initialValues = EMPTY_NOTE, submitLabel, canc
       <Field label="배운 내용" as="textarea" rows={10} {...bind('content')} />
       <p className="muted">{values.content.trim().length} / 5000자</p>
       <Field label="이해 상태" as="select" {...bind('status')}>
-        {Object.entries(STATUS_LABELS).map(([value, label]) => (
-          <option key={value} value={value}>{label}</option>
-        ))}
+        {STATUS_OPTIONS}
       </Field>
       {submitError && <ErrorState message="저장하지 못했습니다. 다시 시도하세요." detail={submitError.message} />}
       <div className="actions">
